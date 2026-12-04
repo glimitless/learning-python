@@ -4,9 +4,11 @@ from django.db.models.functions import Concat
 from .models import Department, Employee
 
 class EmployeeAdmin(admin.ModelAdmin):
-    list_display = ['full_name', 'designation', 'start_date', 'is_active']
+    list_display = ['id', 'full_name', 'designation', 'start_date', 'is_active']
     list_filter = ['manager']
     list_editable = ['is_active']
+    list_display_links = ['full_name']
+    ordering = ['-id']
 
     def get_queryset(self, request):
         return super().get_queryset(request).annotate(
