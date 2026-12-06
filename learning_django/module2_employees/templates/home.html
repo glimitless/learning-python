@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BW Employee Directory</title>
+</head>
+<body>
+  <!-- HTML comment -->
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Designation</th>
+        <th>Salary</th>
+        <th>Manager</th>
+        <th>Departments</th>
+        <th>Active?</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for employee in employees %}
+        <tr>
+          <td>{{ employee.id }}</td>
+          <td>{{ employee.full_name }}</td>
+          <td>{{ employee.email }}</td>
+          <td>{{ employee.designation }}</td>
+          <td>{{ employee.salary }}</td>
+          <td>{{ employee.manager }}</td>
+          <td>
+            {% for department in employee.departments.all%}
+              {{ department }}{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+            
+          </td>
+          <td>{{ employee.is_active }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  
+</body>
+</html>

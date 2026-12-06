@@ -16,7 +16,7 @@ class Employee(models.Model):
     start_date = models.DateField()
     end_date = models.DateField(blank=True, null=True)
     is_active = models.BooleanField(default=True)
-    department = models.ManyToManyField(Department, blank=True)
+    departments = models.ManyToManyField(Department, blank=True)
     manager = models.ForeignKey('self', on_delete=models.SET_NULL, blank=True, null=True)
 
     def __str__(self):

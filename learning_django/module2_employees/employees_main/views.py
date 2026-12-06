@@ -5,5 +5,7 @@ from django.shortcuts import render
 def home(request):
     # Fetch data from employee tables
     employees = Employee.objects.all();
-
-    return HttpResponse(employees)
+    context = {
+        'employees': employees
+    }
+    return render(request, 'home.html', context)
