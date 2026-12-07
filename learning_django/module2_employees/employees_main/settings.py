@@ -115,9 +115,9 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
-STATIC_ROOT = BASE_DIR /'static'
-STATICFILES_DIRS = ['employees_main/static']
+STATIC_URL = 'static/' # sets the URL prefix
+STATIC_ROOT = BASE_DIR /'static' # on production build, django collects all static files and stores them in the specified folder (currently defined as /static the project root)
+STATICFILES_DIRS = ['employees_main/static'] # tells Django where to find static files
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
