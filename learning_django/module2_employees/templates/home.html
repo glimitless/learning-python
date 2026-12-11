@@ -8,6 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Employee Records – Volt</title>
   <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 
 <body>
@@ -24,6 +25,7 @@
         <th>Manager</th>
         <th>Departments</th>
         <th>Active?</th>
+        <th>Action</th>
       </tr>
     </thead>
     <tbody>
@@ -41,6 +43,13 @@
           {% endfor %}
         </td>
         <td>{{ employee.is_active }}</td>
+        <td>
+          <div>
+            <a href=""><i class="fa fa-eye"></i></a>
+            <a href=""><i class="fa fa-edit"></i></a>
+            <a href=""><i class="fa fa-trash"></i></a>
+          </div>
+        </td>
       </tr>
       {% endfor %}
     </tbody>
