@@ -45,7 +45,7 @@
         <td>{{ employee.is_active }}</td>
         <td>
           <div>
-            <a href=""><i class="fa fa-eye"></i></a>
+            <a href="{% url 'employee_detail' employee.id %}"><i class="fa fa-eye"></i></a>
             <a href=""><i class="fa fa-edit"></i></a>
             <a href=""><i class="fa fa-trash"></i></a>
           </div>
